@@ -1,0 +1,405 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #c2410c;
+    --primary-hover: #9a3412;
+    --primary-light: #ea580c;
+    --primary-dark: #7c2d12;
+    --success-color: #16a34a;
+    --success-bg: #dcfce7;
+    --error-color: #dc2626;
+    --error-bg: #fee2e2;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --border-color: #e5e7eb;
+    --border-focus: #fed7aa;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --input-bg: #ffffff;
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px -2px rgba(194, 65, 12, 0.08);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --shadow-focus: 0 0 0 4px rgba(194, 65, 12, 0.1);
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 50%, #fdba74 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-top: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
+
+/* Registration Form Section */
+.registration-section {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(194, 65, 12, 0.1);
+    transition: var(--transition-base);
+}
+
+.registration-section:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.938rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+input {
+    padding: 13px 16px;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    transition: var(--transition-base);
+    outline: none;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+input:hover {
+    border-color: var(--border-focus);
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-focus);
+    background-color: #fffbf5;
+}
+
+input.input-error {
+    border-color: var(--error-color);
+    background-color: var(--error-bg);
+}
+
+input.input-error:focus {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+
+input.input-success {
+    border-color: var(--success-color);
+}
+
+.error-message {
+    font-size: 0.813rem;
+    color: var(--error-color);
+    min-height: 18px;
+    display: block;
+    font-weight: 500;
+}
+
+/* Password Strength Indicator */
+.password-strength {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.password-strength.visible {
+    display: flex;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 6px;
+    background-color: var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.strength-bar-fill {
+    height: 100%;
+    width: 0;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+}
+
+.strength-bar-fill.weak {
+    width: 33%;
+    background-color: var(--error-color);
+}
+
+.strength-bar-fill.medium {
+    width: 66%;
+    background-color: #f59e0b;
+}
+
+.strength-bar-fill.strong {
+    width: 100%;
+    background-color: var(--success-color);
+}
+
+.strength-text {
+    font-size: 0.813rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.strength-text.weak {
+    color: var(--error-color);
+}
+
+.strength-text.medium {
+    color: #f59e0b;
+}
+
+.strength-text.strong {
+    color: var(--success-color);
+}
+
+.submit-btn {
+    padding: 14px 28px;
+    font-size: 1.063rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition-base);
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(194, 65, 12, 0.3);
+    letter-spacing: 0.01em;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-color) 100%);
+    box-shadow: 0 6px 20px rgba(194, 65, 12, 0.4);
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.6;
+}
+
+.success-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, var(--success-bg) 0%, #d1fae5 100%);
+    color: var(--success-color);
+    border-radius: 10px;
+    border: 1px solid var(--success-color);
+    margin-top: 20px;
+    font-size: 0.938rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-message svg {
+    flex-shrink: 0;
+}
+
+.success-message.hidden {
+    display: none;
+}
+
+/* Users Section */
+.users-section {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(194, 65, 12, 0.1);
+    transition: var(--transition-base);
+}
+
+.users-section:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid rgba(194, 65, 12, 0.1);
+}
+
+.users-header h2 {
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: -0.02em;
+}
+
+.user-count {
+    font-size: 0.938rem;
+    color: var(--primary-color);
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    border: 1px solid var(--border-focus);
+}
+
+.users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.user-card {
+    padding: 18px;
+    background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    transition: var(--transition-base);
+    cursor: default;
+}
+
+.user-card:hover {
+    border-color: var(--border-focus);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(4px);
+}
+
+.user-name {
+    font-size: 1.063rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.user-email {
+    font-size: 0.938rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 50px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Scrollbar Styling */
+.users-list::-webkit-scrollbar {
+    width: 10px;
+}
+
+.users-list::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 4px 0;
+}
+
+.users-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    border-radius: 5px;
+}
+
+.users-list::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .registration-section,
+    .users-section {
+        padding: 24px;
+    }
+
+    .users-list {
+        max-height: 350px;
+    }
+    
+    .user-card:hover {
+        transform: none;
+    }
+}
