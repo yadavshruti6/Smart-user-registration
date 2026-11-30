@@ -43,3 +43,10 @@ Small front-end learning project. Data lives only in the browser's localStorage 
 - Search and filter for registered users
 - Edit and delete users
 - Backend integration with real authentication
+
+---
+## Author
+
+Built by **Shruti Yadav** — B.Tech ECE, IIIT Kota (Class of 2027). [GitHub](https://github.com/yadavshruti6) · [LinkedIn](https://www.linkedin.com/in/shruti-yadav-57108a2a3/)
+
+
