@@ -2,6 +2,14 @@
 
 A user registration form built with vanilla JavaScript, HTML5, and CSS3 — no frameworks and no build step. It demonstrates form validation, a password-strength meter, and client-side persistence with localStorage.
 
+**Live demo:** https://yadavshruti6.github.io/Smart-user-registration/
+
+![Screenshot](docs/screenshots/Smart-user-registration-screenshot.png)
+
+## What it does
+
+Fill in the form and submit — the registration is validated in real time and the new user appears in the registered-users list. Registrations are stored in the browser's localStorage and shown newest first.
+
 ## Features
 
 - **Form validation** — real-time validation on blur: required fields, email format (regex), minimum 8-character password, password-confirmation matching, duplicate-email prevention
@@ -9,23 +17,13 @@ A user registration form built with vanilla JavaScript, HTML5, and CSS3 — no f
 - **User experience** — inline success/error states, submit button disabled during processing (prevents double submissions), auto-dismissing success notifications, responsive layout, dark-orange theme
 - **Data persistence** — registrations are stored in localStorage and shown in a list, newest first
 
-## Tech Stack
+## Tech stack
 
 - HTML5 (semantic markup, labelled form fields)
 - CSS3 (custom properties, gradients, flexbox/grid)
 - Vanilla JavaScript (ES6+), no dependencies
 
-## Folder Structure
-
-```
-Smart-user-registration/
-├── index.html   # Form markup
-├── style.css    # Styling
-├── script.js    # Validation, strength meter, storage logic
-└── README.md
-```
-
-## How to Run
+## Run locally
 
 No build process, package installation, or server required:
 
@@ -37,16 +35,13 @@ No build process, package installation, or server required:
 
 Small front-end learning project. Data lives only in the browser's localStorage — there is no backend, no account system, and passwords are not hashed or sent anywhere. Do not treat it as production authentication.
 
-## Future Enhancements
+## Future enhancements
 
 - Data export (CSV/JSON)
 - Search and filter for registered users
 - Edit and delete users
 - Backend integration with real authentication
 
----
 ## Author
 
 Built by **Shruti Yadav** — B.Tech ECE, IIIT Kota (Class of 2027). [GitHub](https://github.com/yadavshruti6) · [LinkedIn](https://www.linkedin.com/in/shruti-yadav-57108a2a3/)
-
-
